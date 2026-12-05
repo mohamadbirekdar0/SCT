@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCT · Seven Core Towers</title>
+<meta name="description" content="SCT builds and delivers brick towers for construction and infrastructure customers: six core designs, the exclusive SCT Seven, and delivery in the week you choose.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500%20383.5%22%3E%3Cpolygon%20fill%3D%22%23e4aa46%22%20points%3D%220.0%2C166.2%20104.0%2C269.0%20295.0%2C269.0%20351.0%2C212.2%20132.0%2C212.2%2082.5%2C164.2%20192.5%2C64.2%20414.0%2C64.2%20479.0%2C0.0%20169.5%2C0.0%22/%3E%3Cpolygon%20fill%3D%22%23e4aa46%22%20points%3D%22500.0%2C217.2%20396.0%2C114.5%20205.0%2C114.5%20149.0%2C171.2%20368.0%2C171.2%20417.5%2C219.2%20307.5%2C319.2%2086.0%2C319.2%2021.0%2C383.5%20330.5%2C383.5%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+/* VOICE occasion: a B2B product site, calm, exact and premium
+   IDEA an industrial showroom: towers on turntables under a gold rim light, a spec sheet beside each one
+   PICTURE a live 3D ring of the six core towers circling the seventh, a gold concept tower
+   COLOUR near-black ground, warm off-white ink, logo gold #e4aa46, graphite panels
+   TYPE Chakra Petch (chamfered corners echo the logo) + Inter
+   LAYOUT laptop: title left over dark sky, 3D ring right, full bleed; phone: title, scene, buttons */
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#0f0f0f;--panel:#141414;--panel2:#191919;--line:#262626;--ink:#f2f0ea;--mute:#a7a39a;--gold:#e4aa46;--gold-hi:#f2c46c;--gold-lo:#b8852f;--hd:"Chakra Petch",ui-sans-serif,system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hd);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mark{color:var(--gold);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;font:600 15px/1 var(--hd);letter-spacing:.01em;text-decoration:none;border:1px solid transparent;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .2s,color .2s,border-color .2s}
+.btn-gold{background:var(--gold);color:#0b0b0b}
+.btn-gold:hover{background:var(--gold-hi)}
+.btn-ghost{background:#1a1a1a;color:var(--ink);border-color:#333}
+.btn-ghost:hover{background:#222}
+.btn:focus-visible,.thumb:focus-visible,input:focus-visible,textarea:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,10,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #1c1c1c}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:28px;height:68px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap .top-in{padding:0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.brand .mark{width:38px;height:auto}
+.bn{font:700 22px/1 var(--hd);letter-spacing:.02em}
+.bs{font-size:13px;color:var(--mute);padding-left:12px;border-left:1px solid #333}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-size:15px;color:#cfcbc2;padding:6px 0}
+.nav a:hover{color:var(--gold)}
+.menu{display:none;margin-left:auto;background:none;border:1px solid #333;color:var(--ink);font:500 14px Inter,sans-serif;height:40px;padding:0 14px;cursor:pointer}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 70% 60%,#161310 0%,#0a0a0a 60%)}
+.hero-scene{position:absolute;inset:0}
+.hero-scene canvas,.vcanvas canvas,.xcanvas canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.hero-copy{position:relative;z-index:2;max-width:1240px;margin:0 auto;min-height:min(88svh,820px);display:flex;flex-direction:column;justify-content:center;padding-block:64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));pointer-events:none}
+.hero-copy>*{max-width:500px;pointer-events:auto}
+.hero-copy>h1{max-width:none}
+.hero h1{font-size:clamp(38px,4.6vw,66px);white-space:nowrap}
+@media (max-width:520px){.hero h1{white-space:normal}}
+.hero h1 span{color:var(--gold)}
+.hero .sub{margin-top:24px;font-size:18px;color:#cdc9c0;max-width:500px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:32px;margin-top:48px}
+.hero-facts div{font-size:14px;color:var(--mute)}
+.hero-facts b{display:block;font:600 28px/1.1 var(--hd);color:var(--ink)}
+.stripes{height:14px;background:repeating-linear-gradient(135deg,transparent 0 26px,#1b1b1b 26px 40px)}
+/* section heads */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:44px}
+.sec-head p{color:var(--mute);font-size:17px;max-width:560px}
+/* viewer */
+.viewer{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+.stage{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.vcanvas{position:relative;height:clamp(360px,42vw,520px);cursor:grab;background:radial-gradient(70% 70% at 50% 55%,#1b1916 0%,#121212 70%)}
+.vcanvas:active{cursor:grabbing}
+.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:#8d897f;pointer-events:none}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.thumb{appearance:none;background:none;border:0;border-right:1px solid var(--line);color:var(--mute);padding:10px 6px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 15px var(--hd);min-height:44px}
+.thumb:last-child{border-right:0}
+.thumb img{width:100%;max-width:92px;aspect-ratio:1;object-fit:contain;display:block}
+.thumb .mini{display:flex;flex-direction:column;align-items:center;gap:2px;height:56px;justify-content:center}
+.thumb .mini i{display:block;height:12px;border-radius:1px}
+.thumb[aria-selected=true]{color:var(--ink);background:#1b1a17;box-shadow:inset 0 -3px 0 var(--gold)}
+.thumb:hover{color:var(--ink)}
+.spec{background:var(--panel);border:1px solid var(--line);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:22px}
+.spec h3{font-size:clamp(30px,3vw,40px)}
+.spec .tag{color:var(--gold);font-size:15px;margin-top:8px}
+.spec .desc{color:#cdc9c0}
+.layers{display:grid;gap:0;border-top:1px solid var(--line)}
+.layer{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.layer .sw{height:18px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.layer .what{color:var(--mute)}
+.layer .col{white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{background:var(--panel2);padding:12px 14px;font-size:13px;color:var(--mute)}
+.facts b{display:block;font:600 22px/1.15 var(--hd);color:var(--ink);white-space:nowrap}
+.nogl .hint{display:none}
+.nogl-msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mute);font-size:15px}
+.nogl .nogl-msg{display:flex}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc article{background:var(--bg);padding:30px 26px 34px;display:flex;flex-direction:column;gap:14px}
+.svc svg{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:2}
+.svc p{color:var(--mute);font-size:15px}
+/* exclusive */
+.excl{background:linear-gradient(180deg,#0a0a0a,#0e0c09)}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.xframe{position:relative;border:1px solid #2c2618;background:radial-gradient(60% 60% at 50% 55%,#1d1810 0%,#0d0c0a 75%)}
+.xcanvas{position:relative;height:clamp(380px,44vw,560px)}
+.xframe::before,.xframe::after{content:"";position:absolute;width:120px;height:12px;background:repeating-linear-gradient(135deg,transparent 0 10px,#3a311f 10px 18px);pointer-events:none}
+.xframe::before{top:-1px;right:24px}
+.xframe::after{bottom:-1px;left:24px}
+.xcap{position:absolute;left:16px;bottom:14px;font-size:13px;color:#8d897f}
+.xcanvas canvas{cursor:pointer}
+.xbtn{position:absolute;top:16px;right:16px;z-index:2}
+.xtip{position:absolute;z-index:3;width:min(280px,calc(100% - 24px));background:rgba(13,12,10,.95);border:1px solid #4a3c22;padding:12px 14px 13px;pointer-events:none}
+.xtip b{display:block;font:600 18px/1.2 var(--hd);color:var(--gold)}
+.xtip span{display:block;font-size:13px;color:#cfcbc2;margin:3px 0 7px}
+.xtip p{font-size:14px;line-height:1.45;color:#a7a39a}
+.xtip.dock{left:12px;right:12px;bottom:12px;width:auto}
+.nogl .xbtn,.nogl .xcap{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.xtext h2{margin-bottom:20px}
+.xtext>p{color:#cdc9c0;font-size:17px}
+.steps{list-style:none;padding:0;margin:30px 0 34px;display:grid;border-top:1px solid #2a2a2a}
+.steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #2a2a2a;font-size:15px;color:var(--mute)}
+.steps b{font:600 17px var(--hd);color:var(--gold)}
+/* ordering route */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:42px}
+.route::before{content:"";position:absolute;top:13px;left:14px;right:14px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-lo))}
+.stop{position:relative}
+.stop::before{content:"";position:absolute;top:-42px;left:0;width:28px;height:28px;background:var(--bg);border:2px solid var(--gold);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.stop:last-child::before{background:var(--gold)}
+.stop h3{margin-bottom:10px}
+.stop p{color:var(--mute);font-size:15px}
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px)}
+.cinfo p{color:var(--mute);font-size:17px;margin-top:18px;max-width:440px}
+.email{display:inline-block;margin-top:28px;font:600 clamp(20px,2.2vw,28px)/1.2 var(--hd);color:var(--gold);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid #4a3c22;padding-bottom:4px}
+.email:hover{color:var(--gold-hi)}
+.small{font-size:14px;color:#8d897f;margin-top:16px}
+form{background:var(--panel);border:1px solid var(--line);padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label,.lbl{display:block;font-size:14px;color:#cdc9c0;margin-bottom:6px}
+input,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#0d0d0d;border:1px solid #333;padding:11px 12px;border-radius:0}
+input:focus,textarea:focus{border-color:var(--gold);outline:none}
+textarea{min-height:96px;resize:vertical}
+.qty{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.qty label{margin:0;text-align:center;font:600 14px var(--hd);color:var(--mute)}
+.qty input{text-align:center;padding:10px 4px;margin-top:4px}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;color:#cdc9c0;cursor:pointer;margin:0}
+.check input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+.err{color:#ff8a7a;font-size:14px;min-height:0}
+.out{background:#0d0d0d;border:1px solid #3a311f;padding:18px;display:grid;gap:14px}
+.out pre{margin:0;white-space:pre-wrap;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#d8d4cb;max-height:240px;overflow:auto}
+.out .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.out .status{font-size:14px;color:var(--mute)}
+/* footer */
+footer{border-top:1px solid #1c1c1c}
+.fin{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.fin .brand .mark{width:30px}
+.fin p{font-size:14px;color:#8d897f}
+.fin a{color:#cdc9c0}
+/* responsive */
+@media (max-width:1060px){.nav{gap:18px}.bs{display:none}}
+@media (max-width:900px){
+.hero-scene{position:relative;inset:auto;height:clamp(320px,62vw,460px);order:2}
+.hero{display:flex;flex-direction:column}
+.hero-copy{min-height:0;padding-block:44px 8px;order:1}
+.hero-facts{display:none}
+.hero .cta-wrap{order:3}
+.viewer,.xgrid,.cgrid{grid-template-columns:minmax(0,1fr)}
+.sec-head{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+.menu{display:inline-block}
+.top .btn{display:none}
+.nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#0d0d0d;border-bottom:1px solid #222;padding:8px max(5vw,16px) 16px}
+.nav.open{display:flex}
+.nav a{padding:12px 0;border-bottom:1px solid #1c1c1c}
+.route{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:46px;gap:28px}
+.route::before{top:6px;bottom:6px;left:13px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),var(--gold-lo))}
+.stop::before{top:0;left:-46px}
+}
+@media (max-width:560px){
+.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.thumb:nth-child(3){border-right:0}
+.thumb:nth-child(-n+3){border-bottom:1px solid var(--line)}
+.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.qty{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row2{grid-template-columns:minmax(0,1fr)}
+.steps li{grid-template-columns:minmax(0,1fr);gap:4px}
+.hero .sub{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 500 383.5"><polygon fill="currentColor" points="0.0,166.2 104.0,269.0 295.0,269.0 351.0,212.2 132.0,212.2 82.5,164.2 192.5,64.2 414.0,64.2 479.0,0.0 169.5,0.0"/><polygon fill="currentColor" points="500.0,217.2 396.0,114.5 205.0,114.5 149.0,171.2 368.0,171.2 417.5,219.2 307.5,319.2 86.0,319.2 21.0,383.5 330.5,383.5"/></symbol></svg>
+
+<header class="top">
+  <div class="top-in">
+    <a href="#top" class="brand" aria-label="SCT, Seven Core Towers, back to top"><svg class="mark" viewBox="0 0 500 383.5"><use href="#logo"/></svg><span class="bn">SCT</span><span class="bs">Seven Core Towers</span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="#towers">Towers</a><a href="#services">Services</a><a href="#exclusive">Exclusive</a><a href="#ordering">Ordering</a><a href="#contact">Contact</a></nav>
+    <a class="btn btn-gold sm" href="#contact">Request a quote</a>
+    <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-scene" id="heroScene" role="img" aria-label="The six SCT core towers on turntables, circling a gold concept of the exclusive seventh tower"><canvas></canvas></div>
+    <div class="hero-copy">
+      <h1>Six core towers.<br><span>The seventh is yours.</span></h1>
+      <p class="sub">SCT builds and delivers brick towers for construction and infrastructure customers: six proven designs, an exclusive line made to your brief, and delivery in the week you choose.</p>
+      <div class="cta"><a class="btn btn-gold" href="#towers">Explore the towers</a><a class="btn btn-ghost" href="#exclusive">The exclusive line</a></div>
+      <div class="hero-facts"><div><b>6</b>core designs</div><div><b>5</b>parts per tower</div><div><b>1</b>exclusive line</div></div>
+    </div>
+  </section>
+  <div class="stripes" aria-hidden="true"></div>
+
+  <section class="band" id="towers">
+    <div class="wrap">
+      <div class="sec-head"><h2>Six designs,<br>one proven build</h2><p>Every core tower is made of five parts: a base plate, two 2×4 bricks, a 2×4 cross-brick and a 2×2 cap. Choose a design below and drag it to turn it.</p></div>
+      <div class="viewer">
+        <div class="stage">
+          <div class="vcanvas" id="viewScene" role="img" aria-label="3D model of the selected tower"><canvas tabindex="0"></canvas><span class="hint">Drag to rotate</span><div class="nogl-msg">The 3D view isn't available in this browser. The specification is shown on the right.</div></div>
+          <div class="thumbs" id="thumbs" role="tablist" aria-label="Tower designs"></div>
+        </div>
+        <aside class="spec" id="spec" aria-live="polite">
+          <div><h3 id="sName">Tower A</h3><p class="tag" id="sTag"></p></div>
+          <p class="desc" id="sDesc"></p>
+          <div class="layers" id="sLayers"></div>
+          <div class="facts">
+            <div><b>5</b>parts</div>
+            <div><b>4</b>levels</div>
+          </div>
+          <button class="btn btn-gold" id="sAdd" type="button">Add Tower A to a request</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="services" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head"><h2>What we commit to<br>on every order</h2><p>Four promises that hold whether you order one tower or a full series.</p></div>
+      <div class="svc">
+        <article><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="9" width="34" height="29"/><path d="M5 17h34M14 5v8M30 5v8"/><path d="M15 27l5 5 9-10"/></svg><h3>Delivery in your week</h3><p>Tell us the week you need your towers. We plan production around it and confirm that week with your order.</p></article>
+        <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 18h32v18H6z"/><path d="M11 18v-5h8v5M25 18v-5h8v5"/><path d="M14 27h16"/></svg><h3>Exactly the specified parts</h3><p>Every tower is built from the specified bricks in the specified colours. We never substitute a brick of another colour or quality.</p></article>
+        <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 34h28M12 34V24h8v10M24 34V14h8v20"/><path d="M12 24l4-4 4 4M24 14l4-4 4 4"/></svg><h3>Any quantity, any mix</h3><p>Order a single tower or a full series, and combine different designs in one order.</p></article>
+        <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 26h22V12H4zM26 18h8l6 6v2H26z"/><circle cx="11" cy="31" r="4"/><circle cx="33" cy="31" r="4"/></svg><h3>Local to international</h3><p>We deliver to customers close by and across borders, and plan transport for every delivery.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band excl" id="exclusive">
+    <div class="wrap xgrid">
+      <div class="xframe"><div class="xcanvas" id="xScene" aria-label="3D model of SCT Seven. Click it to split the tower into its seven bricks."><canvas tabindex="0"></canvas><button class="btn btn-ghost sm xbtn" id="xSplit" type="button" aria-pressed="false">Split into bricks</button><div class="xtip" id="xTip" hidden><b id="xTipT"></b><span id="xTipP"></span><p id="xTipD"></p></div><span class="xcap" id="xCap">Click the tower to split it into its bricks</span><div class="nogl-msg">The 3D view isn't available in this browser.</div>
+        <ul class="sr"><li>Cap: one black 2×2 brick that closes the tower.</li><li>Crown: one yellow 2×4 brick laid crosswise.</li><li>Band: two black 2×2 bricks.</li><li>Base: two yellow 2×4 bricks.</li><li>Plate: one black base plate.</li></ul></div></div>
+      <div class="xtext">
+        <h2>The seventh tower</h2>
+        <p>SCT Seven is our exclusive tower, made only to order in limited series.</p>
+        <ul class="steps">
+          <li><b>Distinct</b>The only tower in our range in yellow and black, and the only one with a crosswise crown.</li>
+          <li><b>Identical</b>Every SCT Seven is built from the same seven parts, so each tower in your series is the same.</li>
+          <li><b>Limited</b>Produced in small, planned series, never as a standard stock item.</li>
+          <li><b>Combined</b>Order it with any core tower and receive both in the same delivery.</li>
+        </ul>
+        <a class="btn btn-gold" href="#contact" id="xBrief">Request SCT Seven</a>
+        <p class="small">7 parts · 5 levels · yellow and black</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ordering" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head"><h2>From request to delivery<br>in four steps</h2><p>One contact, one confirmed price and one delivery week, agreed before production starts.</p></div>
+      <div class="route">
+        <div class="stop"><h3>Request</h3><p>Send the towers, quantities and delivery week you need.</p></div>
+        <div class="stop"><h3>Confirm</h3><p>We reply with your price and the confirmed delivery week.</p></div>
+        <div class="stop"><h3>Build</h3><p>Your towers are produced in planned batches from the specified parts.</p></div>
+        <div class="stop"><h3>Deliver</h3><p>Delivered in full, in the agreed week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap cgrid">
+      <div class="cinfo">
+        <h2>Request a quote</h2>
+        <p>Fill in what you need and we will prepare the email to our team for you. You can also write to us directly.</p>
+        <a class="email" href="mailto:blokkofactory14@gmail.com">blokkofactory14@gmail.com</a>
+        <p class="small">SCT, Seven Core Towers · Factory 14, Blokko 2.0</p>
+      </div>
+      <form id="quote" novalidate>
+        <div class="row2">
+          <div><label for="qCompany">Company</label><input id="qCompany" name="company" autocomplete="organization" required></div>
+          <div><label for="qName">Contact person</label><input id="qName" name="name" autocomplete="name"></div>
+        </div>
+        <div><span class="lbl">Towers and quantities</span><div class="qty" id="qty"></div></div>
+        <label class="check" for="qExcl"><input type="checkbox" id="qExcl" name="exclusive">I'm interested in an exclusive tower</label>
+        <div class="row2">
+          <div><label for="qWeek">Delivery week (1–30)</label><input id="qWeek" name="week" type="number" min="1" max="30" inputmode="numeric"></div>
+          <div></div>
+        </div>
+        <div><label for="qMsg">Message</label><textarea id="qMsg" name="message" placeholder="Anything we should know: delivery location, colours for an exclusive design, questions."></textarea></div>
+        <p class="err" id="qErr" role="alert"></p>
+        <div><button class="btn btn-gold" type="submit">Prepare email</button></div>
+        <div class="out" id="qOut" hidden>
+          <pre id="qText"></pre>
+          <div class="acts"><a class="btn btn-gold sm" id="qMail" href="#">Open in email app</a><button class="btn btn-ghost sm" type="button" id="qCopy">Copy text</button><span class="status" id="qStatus"></span></div>
+          <p class="status">Nothing is sent from this page. Send it from your email app to blokkofactory14@gmail.com.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="band" style="padding-block:36px">
+    <div class="wrap fin">
+      <a href="#top" class="brand"><svg class="mark" viewBox="0 0 500 383.5"><use href="#logo"/></svg><span class="bn">SCT</span><span class="bs" style="display:inline">Seven Core Towers</span></a>
+      <p>Factory 14 · Blokko 2.0 · <a href="mailto:blokkofactory14@gmail.com">blokkofactory14@gmail.com</a></p>
+      <p>© 2026 SCT</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const COLORS={white:{hex:'#efeee8',name:'White'},red:{hex:'#c3261d',name:'Red'},green:{hex:'#1f7b41',name:'Green'},blue:{hex:'#1f60b8',name:'Blue'},grey:{hex:'#a2a7ac',name:'Grey'},black:{hex:'#1c1c1e',name:'Black'}};
+const TOWERS=[
+ {id:'A',l1:'green',l2:'red',l3:'white',desc:'Green base, red cross-brick and a white cap. A balanced, high-contrast build and one of the two most ordered tower designs on the market.'},
+ {id:'B',l1:'green',l2:'grey',l3:'green',desc:'Green base, grey cross-brick and a green cap. The most ordered tower design on the market: calm, tonal and easy to place.'},
+ {id:'C',l1:'white',l2:'white',l3:'red',desc:'An all-white body with a red cap. The simplest build in the range, with a clear accent on top.'},
+ {id:'D',l1:'white',l2:'blue',l3:'red',desc:'White base, blue cross-brick and a red cap. Three clear colours stacked in one compact tower.'},
+ {id:'E',l1:'black',l2:'red',l3:'white',desc:'Black base, red cross-brick and a white cap. The most striking design in the range.'},
+ {id:'F',l1:'red',l2:'grey',l3:'black',desc:'Red base, grey cross-brick and a black cap. Bold and graphic, finished with a dark crown.'}];
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+let current=0;
+
+/* menu */
+const menuBtn=$('menuBtn'),nav=$('nav');
+menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
+
+/* thumbnails + spec (work without 3D) */
+const thumbs=$('thumbs');
+thumbs.innerHTML=TOWERS.map((t,i)=>`<button class="thumb" role="tab" id="tab${t.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-i="${i}"><span class="mini"><i style="width:22px;background:${COLORS[t.l3].hex}"></i><i style="width:40px;background:${COLORS[t.l2].hex}"></i><i style="width:46px;background:${COLORS[t.l1].hex}"></i></span>Tower ${t.id}</button>`).join('');
+const swW={'2x2':22,'2x4':40,'2x 2x4':58,'plate':64};
+function showSpec(i){
+  const t=TOWERS[i];
+  $('sName').textContent='Tower '+t.id;
+  $('sTag').textContent=[COLORS[t.l1].name,COLORS[t.l2].name,COLORS[t.l3].name].join(' · ');
+  $('sDesc').textContent=t.desc;
+  const rows=[['Cap','2×2 brick',t.l3,'2x2'],['Cross-brick','2×4 brick',t.l2,'2x4'],['Base','2 × 2×4 bricks',t.l1,'2x 2x4'],['Plate','Base plate','black','plate']];
+  $('sLayers').innerHTML=rows.map(r=>`<div class="layer"><span class="sw" style="width:${swW[r[3]]}px;background:${r[2]==='black'&&r[3]==='plate'?'#141416':COLORS[r[2]].hex}"></span><span><b>${r[0]}</b> <span class="what">· ${r[1]}</span></span><span class="col">${COLORS[r[2]].name}</span></div>`).join('');
+  $('sAdd').textContent='Add Tower '+t.id+' to a request';
+  thumbs.querySelectorAll('.thumb').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+}
+function select(i){current=i;showSpec(i);if(viewer)viewer.setTower(i)}
+thumbs.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b)select(+b.dataset.i)});
+thumbs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=(current+(e.key==='ArrowRight'?1:5))%6;select(n);thumbs.children[n].focus()});
+
+/* ---------- 3D ---------- */
+const T=window.THREE;let viewer=null;const stages=[];
+function lin(hex){return new T.Color(hex).convertSRGBToLinear()}
+const mats={};
+function mat(hex){return mats[hex]||(mats[hex]=new T.MeshStandardMaterial({color:lin(hex),roughness:.32,metalness:0}))}
+const lineMats={dark:null,light:null};
+let STUD;
+function addBrick(g,x0,x1,z0,z1,y0,h,hex,dark){
+  const geo=new T.BoxGeometry(x1-x0-.04,h-.02,z1-z0-.04);
+  const m=new T.Mesh(geo,mat(hex));m.position.set((x0+x1)/2,y0+h/2,(z0+z1)/2);m.castShadow=true;m.receiveShadow=true;g.add(m);
+  const e=new T.LineSegments(new T.EdgesGeometry(geo),dark?lineMats.dark:lineMats.light);e.position.copy(m.position);g.add(e);
+}
+function addStuds(g,x0,x1,z0,z1,y,hex,covered){
+  for(let x=x0+.5;x<x1;x++)for(let z=z0+.5;z<z1;z++){if(covered&&covered(x,z))continue;const s=new T.Mesh(STUD,mat(hex));s.position.set(x,y+.1,z);s.castShadow=true;g.add(s)}
+}
+function buildTower(t){
+  const g=new T.Group(),P='#151517',c1=COLORS[t.l1].hex,c2=COLORS[t.l2].hex,c3=COLORS[t.l3].hex;
+  addBrick(g,-3,3,-3,3,0,.4,P,true);addStuds(g,-3,3,-3,3,.4,P,(x,z)=>Math.abs(x)<2&&Math.abs(z)<2);
+  addBrick(g,-2,0,-2,2,.4,1.2,c1,t.l1==='black');addBrick(g,0,2,-2,2,.4,1.2,c1,t.l1==='black');addStuds(g,-2,2,-2,2,1.6,c1,(x,z)=>Math.abs(z)<1);
+  addBrick(g,-2,2,-1,1,1.6,1.2,c2,t.l2==='black');addStuds(g,-2,2,-1,1,2.8,c2,(x)=>Math.abs(x)<1);
+  addBrick(g,-1,1,-1,1,2.8,1.2,c3,t.l3==='black');addStuds(g,-1,1,-1,1,4,c3);
+  return g;
+}
+function buildConcept(){
+  const g=new T.Group(),gold=lin('#e4aa46');
+  const face=new T.MeshStandardMaterial({color:gold,metalness:.85,roughness:.28,transparent:true,opacity:.16,depthWrite:false});
+  const line=new T.LineBasicMaterial({color:new T.Color('#f0bf62'),transparent:true,opacity:.95});
+  const solid=new T.MeshStandardMaterial({color:gold,metalness:.9,roughness:.25});
+  const add=(x0,x1,z0,z1,y0,h)=>{const geo=new T.BoxGeometry(x1-x0-.05,h-.03,z1-z0-.05);const m=new T.Mesh(geo,face);m.position.set((x0+x1)/2,y0+h/2,(z0+z1)/2);g.add(m);const e=new T.LineSegments(new T.EdgesGeometry(geo),line);e.position.copy(m.position);g.add(e)};
+  add(-3,3,-3,3,0,.4);add(-2,0,-2,2,.4,1.2);add(0,2,-2,2,.4,1.2);add(-2,2,-1,1,1.6,1.2);add(-1,1,-2,2,2.8,1.2);add(-1,1,-1,1,4,1.2);
+  for(let x=-.5;x<1;x++)for(let z=-.5;z<1;z++){const s=new T.Mesh(STUD,solid);s.position.set(x,5.3,z);g.add(s)}
+  for(let x=-2.5;x<3;x++)for(let z=-2.5;z<3;z++){if(Math.abs(x)<2&&Math.abs(z)<2)continue;const s=new T.Mesh(STUD,solid);s.position.set(x,.5,z);g.add(s)}
+  return g;
+}
+function plinth(r,h){
+  const g=new T.Group();
+  const m=new T.Mesh(new T.CylinderGeometry(r,r+.2,h,72),new T.MeshStandardMaterial({color:lin('#151515'),roughness:.55,metalness:.1}));m.position.y=h/2;m.receiveShadow=true;g.add(m);
+  const ring=new T.Mesh(new T.TorusGeometry(r-.02,.04,8,120),new T.MeshBasicMaterial({color:lin('#e4aa46')}));ring.rotation.x=-Math.PI/2;ring.position.y=h;g.add(ring);
+  return g;
+}
+function glowTex(){
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const gr=x.createRadialGradient(128,128,0,128,128,128);
+  gr.addColorStop(0,'rgba(228,170,70,.55)');gr.addColorStop(.35,'rgba(228,170,70,.14)');gr.addColorStop(1,'rgba(228,170,70,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;
+}
+function makeStage(el,bg){
+  const canvas=el.querySelector('canvas');let r;
+  try{r=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){return null}
+  if(!r.getContext()){return null}
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;
+  r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.setClearColor(new T.Color(bg),1);
+  const scene=new T.Scene();scene.fog=new T.Fog(lin(bg),60,130);
+  const cam=new T.PerspectiveCamera(30,1,.1,400);
+  scene.add(new T.HemisphereLight(0xffffff,0x1a1a1a,.55));
+  const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(-14,26,18);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:80});key.shadow.bias=-.0005;key.shadow.radius=4;scene.add(key);
+  const fill=new T.DirectionalLight(0xc8d4ff,.35);fill.position.set(16,8,12);scene.add(fill);
+  const rim=new T.DirectionalLight(0xe4aa46,1.0);rim.position.set(2,12,-22);scene.add(rim);
+  const floor=new T.Mesh(new T.PlaneGeometry(160,160),new T.ShadowMaterial({opacity:.55}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const s={el,r,scene,cam,visible:false,tick:null,layout:null};
+  new ResizeObserver(()=>s.layout&&s.layout()).observe(el);
+  new IntersectionObserver(es=>{s.visible=es[0].isIntersecting},{rootMargin:'100px'}).observe(el);
+  stages.push(s);return s;
+}
+function fit(s,needW,needH,ty,elev,offset){
+  const W=s.el.clientWidth,H=s.el.clientHeight;if(!W||!H)return;
+  s.r.setSize(W,H,false);s.cam.aspect=W/H;
+  const effA=offset?W*.5/H:W/H,tanV=Math.tan(s.cam.fov*Math.PI/360);
+  const d=Math.max(needW/2/(tanV*effA),needH/2/tanV),a=elev*Math.PI/180;
+  s.cam.position.set(0,ty+Math.sin(a)*d,Math.cos(a)*d);s.cam.lookAt(0,ty,0);
+  if(offset)s.cam.setViewOffset(W,H,-W*offset,0,W,H);else s.cam.clearViewOffset();
+  s.cam.updateProjectionMatrix();
+}
+function drag(s,target,hold){
+  let down=false,lx=0,vel=0,idle=0;const c=s.el.querySelector('canvas');
+  c.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;vel=0;idle=0;c.setPointerCapture(e.pointerId)});
+  c.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-lx;lx=e.clientX;target().rotation.y+=dx*.011;vel=dx*.011;idle=0});
+  const up=()=>{down=false};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();target().rotation.y+=e.key==='ArrowLeft'?-.25:.25;idle=0}});
+  return dt=>{idle+=dt;if(!down){target().rotation.y+=vel;vel*=.92;if(Math.abs(vel)<1e-4)vel=0;if(!RM&&idle>2.5&&!(hold&&hold()))target().rotation.y+=dt*.35}};
+}
+if(T){
+  STUD=new T.CylinderGeometry(.3,.3,.2,24);
+  lineMats.dark=new T.LineBasicMaterial({color:0x6b6b6b,transparent:true,opacity:.5});
+  lineMats.light=new T.LineBasicMaterial({color:0x000000,transparent:true,opacity:.2});
+  /* hero: six towers on a ring around the concept */
+  const h=makeStage($('heroScene'),'#0b0b0b');
+  if(h){
+    const glow=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshBasicMaterial({map:glowTex(),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));glow.rotation.x=-Math.PI/2;glow.position.y=.02;h.scene.add(glow);
+    const centre=plinth(4.8,1.2);h.scene.add(centre);
+    const concept=buildConcept();concept.scale.setScalar(1.18);concept.position.y=1.2;h.scene.add(concept);
+    const pl=new T.PointLight(0xe4aa46,1.4,26,2);pl.position.set(0,4,0);h.scene.add(pl);
+    const ring=new T.Group();h.scene.add(ring);
+    TOWERS.forEach((t,i)=>{const a=i/6*Math.PI*2,R=13;const p=plinth(3.9,.5);p.position.set(Math.sin(a)*R,0,Math.cos(a)*R);const tw=buildTower(t);tw.position.set(Math.sin(a)*R,.5,Math.cos(a)*R);tw.rotation.y=a+.6;ring.add(p);ring.add(tw)});
+    ring.rotation.y=-.35;
+    h.layout=()=>{const wide=h.el.clientWidth>=900;fit(h,wide?33:39,wide?22:21,2.2,wide?22:27,wide?.25:0)};h.layout();
+    h.tick=dt=>{if(RM)return;ring.rotation.y+=dt*.07;concept.rotation.y-=dt*.18};
+  }
+  /* viewer */
+  const v=makeStage($('viewScene'),'#131313');
+  if(v){
+    v.scene.fog=null;v.scene.add(plinth(4.3,.5));
+    let tower=buildTower(TOWERS[0]);tower.position.y=.5;tower.rotation.y=.65;v.scene.add(tower);
+    let drop=0;
+    v.layout=()=>fit(v,12.5,10.5,2.2,24,0);
+    const spin=drag(v,()=>tower);
+    v.tick=dt=>{spin(dt);if(drop>0){drop=Math.max(0,drop-dt*4);tower.position.y=.5+drop*drop*2.2}};
+    const dispose=g=>g.traverse(o=>{if(o.geometry&&o.geometry!==STUD)o.geometry.dispose()});
+    v.setTower=i=>{const ry=tower.rotation.y;v.scene.remove(tower);dispose(tower);tower=buildTower(TOWERS[i]);tower.rotation.y=ry;tower.position.y=.5;v.scene.add(tower);if(!RM)drop=1;v.r.render(v.scene,v.cam)};
+    /* thumbnails rendered once from the same scene */
+    try{
+      const keep=tower;v.r.setPixelRatio(1);v.r.setSize(220,220,false);v.cam.aspect=1;v.cam.clearViewOffset();
+      const tanV=Math.tan(v.cam.fov*Math.PI/360),d=10.5/2/tanV,a=24*Math.PI/180;v.cam.position.set(0,2.2+Math.sin(a)*d,Math.cos(a)*d);v.cam.lookAt(0,2.2,0);v.cam.updateProjectionMatrix();
+      v.scene.remove(keep);
+      TOWERS.forEach((t,i)=>{const g=buildTower(t);g.position.y=.5;g.rotation.y=.65;v.scene.add(g);v.r.render(v.scene,v.cam);const url=v.r.domElement.toDataURL('image/png');v.scene.remove(g);dispose(g);const b=thumbs.children[i];const img=new Image();img.alt='';img.src=url;b.querySelector('.mini').replaceWith(img)});
+      v.scene.add(keep);v.r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    }catch(e){}
+    v.layout();viewer=v;
+  }else $('viewScene').classList.add('nogl');
+  /* exclusive: SCT Seven, splits into its bricks on click */
+  const x=makeStage($('xScene'),'#0e0c0a');
+  if(x){
+    x.scene.fog=null;const gl=new T.Mesh(new T.PlaneGeometry(26,26),new T.MeshBasicMaterial({map:glowTex(),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));gl.rotation.x=-Math.PI/2;gl.position.y=.02;x.scene.add(gl);
+    x.scene.add(plinth(4.6,.8));
+    const Y='#f2c531',K='#1c1c1e';
+    const band='Two black bricks form the middle band. Yellow, black, yellow, black: the stripe pattern of construction sites and traffic signs, in the colours of the SCT logo.';
+    const base='The yellow base carries the whole tower. No core tower uses yellow, so SCT Seven is recognisable at a glance.';
+    const PARTS=[
+      {x:[-3,3],z:[-3,3],y:0,h:.4,c:'#151517',cov:(a,b)=>Math.abs(a)<2&&Math.abs(b)<2,ex:[0,0,0],t:'Plate',p:'Base plate · black',d:'The same base plate as every SCT tower, so SCT Seven fits any project built around our core range.'},
+      {x:[-2,0],z:[-2,2],y:.4,h:1.2,c:Y,cov:(a,b)=>Math.abs(b)<1,ex:[-.75,1.3,0],t:'Base',p:'2×4 brick · yellow (1 of 2)',d:base},
+      {x:[0,2],z:[-2,2],y:.4,h:1.2,c:Y,cov:(a,b)=>Math.abs(b)<1,ex:[.75,1.3,0],t:'Base',p:'2×4 brick · yellow (2 of 2)',d:base},
+      {x:[-2,0],z:[-1,1],y:1.6,h:1.2,c:K,cov:a=>Math.abs(a)<1,ex:[-.75,2.6,0],t:'Band',p:'2×2 brick · black (1 of 2)',d:band},
+      {x:[0,2],z:[-1,1],y:1.6,h:1.2,c:K,cov:a=>Math.abs(a)<1,ex:[.75,2.6,0],t:'Band',p:'2×2 brick · black (2 of 2)',d:band},
+      {x:[-1,1],z:[-2,2],y:2.8,h:1.2,c:Y,cov:(a,b)=>Math.abs(b)<1,ex:[0,3.9,0],t:'Crown',p:'2×4 brick · yellow, turned 90°',d:'Laid crosswise over the band, the crown reaches out past the level below. It gives SCT Seven a silhouette no core tower has.'},
+      {x:[-1,1],z:[-1,1],y:4,h:1.2,c:K,cov:null,ex:[0,5.2,0],t:'Cap',p:'2×2 brick · black',d:'The black cap closes the tower and repeats the black of the SCT logo.'}];
+    const seven=new T.Group();seven.position.y=.8;seven.rotation.y=.6;x.scene.add(seven);
+    const hits=[],goldLine=new T.LineBasicMaterial({color:new T.Color('#f0bf62')}),glowC=lin('#4a3208');
+    PARTS.forEach(P=>{
+      const g=new T.Group();P.g=g;
+      P.m=new T.MeshStandardMaterial({color:lin(P.c),roughness:P.c===Y?.42:.5,emissive:new T.Color(0)});
+      const geo=new T.BoxGeometry(P.x[1]-P.x[0]-.04,P.h-.02,P.z[1]-P.z[0]-.04);
+      const m=new T.Mesh(geo,P.m);m.position.set((P.x[0]+P.x[1])/2,P.y+P.h/2,(P.z[0]+P.z[1])/2);m.castShadow=m.receiveShadow=true;m.userData.part=P;g.add(m);hits.push(m);
+      P.line=P.c===Y?lineMats.light:lineMats.dark;P.e=new T.LineSegments(new T.EdgesGeometry(geo),P.line);P.e.position.copy(m.position);g.add(P.e);
+      for(let a=P.x[0]+.5;a<P.x[1];a++)for(let b=P.z[0]+.5;b<P.z[1];b++){if(P.cov&&P.cov(a,b))continue;const s=new T.Mesh(STUD,P.m);s.position.set(a,P.y+P.h+.1,b);s.castShadow=true;s.userData.part=P;g.add(s);hits.push(s)}
+      seven.add(g);
+    });
+    const box=$('xScene'),cv=box.querySelector('canvas'),tip=$('xTip'),btn=$('xSplit'),cap=$('xCap');
+    const touch=window.matchMedia&&matchMedia('(hover: none)').matches;
+    let target=0,prog=0,hover=null,downAt=null,moved=false;
+    const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    const aim=()=>{const e=ease(prog),W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;const nW=13+1.5*e,nH=12.5+5.5*e,ty=3+2.8*e,tv=Math.tan(x.cam.fov*Math.PI/360),d=Math.max(nW/2/(tv*W/H),nH/2/tv),a=20*Math.PI/180;x.cam.position.set(0,ty+Math.sin(a)*d,Math.cos(a)*d);x.cam.lookAt(0,ty,0);x.cam.updateProjectionMatrix()};
+    const place=()=>{const e=ease(prog);PARTS.forEach(P=>P.g.position.set(P.ex[0]*e,P.ex[1]*e,P.ex[2]*e))};
+    x.layout=()=>{fit(x,13,12.5,3,20,0);aim()};x.layout();
+    const setHover=P=>{if(hover===P)return;if(hover){hover.m.emissive.setHex(0);hover.e.material=hover.line}hover=P;if(P){P.m.emissive.copy(glowC);P.e.material=goldLine}};
+    const hideTip=()=>{tip.hidden=true};
+    const showTip=(P,px,py,dock)=>{$('xTipT').textContent=P.t;$('xTipP').textContent=P.p;$('xTipD').textContent=P.d;tip.classList.toggle('dock',dock);tip.hidden=false;
+      if(dock){tip.style.left=tip.style.top='';return}
+      const W=box.clientWidth,H=box.clientHeight,tw=tip.offsetWidth,th=tip.offsetHeight;let l=px+18,t=py+18;if(l+tw>W-8)l=px-tw-18;if(t+th>H-8)t=H-th-8;tip.style.left=Math.max(8,l)+'px';tip.style.top=Math.max(8,t)+'px'};
+    const setSplit=on=>{target=on?1:0;if(RM){prog=target;place();aim()}
+      btn.textContent=on?'Rebuild tower':'Split into bricks';btn.setAttribute('aria-pressed',on);
+      cap.textContent=on?(touch?'Tap a brick to see its role.':'Hover over a brick to see its role. Click empty space to rebuild.'):(touch?'Tap the tower to split it into its bricks':'Click the tower to split it into its bricks');
+      if(!on){setHover(null);hideTip()}};
+    setSplit(false);
+    const rc=new T.Raycaster(),nd=new T.Vector2();
+    const pick=e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(nd,x.cam);const h=rc.intersectObjects(hits,false)[0];return h?h.object.userData.part:null};
+    cv.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY,t:performance.now()};moved=false});
+    cv.addEventListener('pointermove',e=>{
+      if(downAt&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>6){moved=true;setHover(null);hideTip()}
+      if(e.pointerType!=='mouse'||downAt)return;
+      const P=pick(e);cv.style.cursor=P?'pointer':'grab';
+      if(target===1&&prog>.9&&P){setHover(P);const r=box.getBoundingClientRect();showTip(P,e.clientX-r.left,e.clientY-r.top,false)}else{setHover(null);hideTip()}});
+    cv.addEventListener('pointerup',e=>{const d=downAt;downAt=null;if(!d||moved||performance.now()-d.t>600)return;
+      if(target===0){setSplit(true);return}
+      const P=pick(e);
+      if(P){if(e.pointerType!=='mouse'){setHover(P);showTip(P,0,0,true)}return}
+      if(e.pointerType==='mouse')setSplit(false);else{setHover(null);hideTip()}});
+    cv.addEventListener('pointercancel',()=>{downAt=null});
+    cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!downAt){setHover(null);hideTip()}});
+    cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSplit(target===0)}});
+    btn.addEventListener('click',()=>setSplit(target===0));
+    const spin=drag(x,()=>seven,()=>target===1||hover!==null);
+    x.tick=dt=>{spin(dt);if(prog!==target){const s=dt/.6;prog=target>prog?Math.min(target,prog+s):Math.max(target,prog-s);place();aim()}};
+  }else $('xScene').classList.add('nogl');
+  let last=performance.now();
+  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;for(const s of stages){if(!s.visible)continue;s.tick&&s.tick(dt);s.r.render(s.scene,s.cam)}requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+}else{['viewScene','xScene'].forEach(id=>$(id).classList.add('nogl'))}
+showSpec(0);
+
+/* ---------- quote form ---------- */
+const qty=$('qty');
+qty.innerHTML=TOWERS.map(t=>`<label for="q${t.id}">Tower ${t.id}<input id="q${t.id}" name="q${t.id}" type="number" min="0" max="999" value="0" inputmode="numeric"></label>`).join('');
+$('sAdd').addEventListener('click',()=>{const inp=$('q'+TOWERS[current].id);inp.value=Math.max(1,+inp.value||0);$('contact').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('qCompany').focus({preventScroll:true}),RM?0:600)});
+$('xBrief').addEventListener('click',()=>{$('qExcl').checked=true});
+let body='';
+$('quote').addEventListener('submit',e=>{
+  e.preventDefault();const err=$('qErr');err.textContent='';
+  const company=$('qCompany').value.trim(),name=$('qName').value.trim(),week=$('qWeek').value.trim(),msg=$('qMsg').value.trim(),ex=$('qExcl').checked;
+  const lines=TOWERS.map(t=>[t.id,Math.max(0,Math.floor(+$('q'+t.id).value||0))]).filter(r=>r[1]>0);
+  if(!company){err.textContent='Please add your company name.';$('qCompany').focus();return}
+  if(!lines.length&&!ex){err.textContent='Add a quantity for at least one tower, or tick the exclusive tower box.';return}
+  if(week&&(+week<1||+week>30)){err.textContent='Delivery week should be between 1 and 30.';$('qWeek').focus();return}
+  const total=lines.reduce((s,r)=>s+r[1],0);
+  const parts=['Hello SCT,','',`We would like a quote on behalf of ${company}:`,''];
+  lines.forEach(r=>parts.push(`- Tower ${r[0]}: ${r[1]}`));
+  if(lines.length)parts.push(`Total: ${total} tower${total===1?'':'s'}`);
+  if(ex)parts.push('- We are interested in an exclusive tower.');
+  parts.push('',`Requested delivery week: ${week||'to be agreed'}`);
+  if(msg)parts.push('',msg);
+  parts.push('','Kind regards,');
+  if(name)parts.push(name);
+  parts.push(company);
+  body=parts.join('\n');
+  const subj=`Quote request – ${company}`;
+  $('qText').textContent=body;$('qMail').href='mailto:blokkofactory14@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  $('qStatus').textContent='';$('qOut').hidden=false;
+});
+$('qCopy').addEventListener('click',()=>{const st=$('qStatus');try{navigator.clipboard.writeText(body).then(()=>{st.textContent='Copied.'},()=>{st.textContent='Copy failed. Select the text above instead.'})}catch(e){st.textContent='Copy failed. Select the text above instead.'}});
+}
+</script>
+</body>
+</html>
