@@ -153,7 +153,7 @@ textarea{min-height:96px;resize:vertical}
 .qty input{text-align:center;padding:10px 4px;margin-top:4px}
 .check{display:flex;align-items:center;gap:10px;font-size:15px;color:#cdc9c0;cursor:pointer;margin:0}
 .check input{width:20px;height:20px;accent-color:var(--gold);margin:0}
-.err{color:#ff8a7a;font-size:14px;min-height:0}
+.err{color:#ff8a7a;font-size:14px;margin-top:6px}
 .out{background:#0d0d0d;border:1px solid #3a311f;padding:18px;display:grid;gap:14px}
 .out pre{margin:0;white-space:pre-wrap;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#d8d4cb;max-height:240px;overflow:auto}
 .out .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -295,24 +295,24 @@ footer{border-top:1px solid #1c1c1c}
         <a class="email" href="mailto:blokkofactory14@gmail.com">blokkofactory14@gmail.com</a>
         <p class="small">SCT, Seven Core Towers · Factory 14, Blokko 2.0</p>
       </div>
-      <form id="quote" novalidate>
+      <form id="quote" novalidate onsubmit="return false">
         <div class="row2">
-          <div><label for="qCompany">Company</label><input id="qCompany" name="company" autocomplete="organization" required></div>
+          <div><label for="qCompany">Company</label><input id="qCompany" name="company" autocomplete="organization" required><p class="err" id="eCompany" hidden></p></div>
           <div><label for="qName">Contact person</label><input id="qName" name="name" autocomplete="name"></div>
         </div>
-        <div><span class="lbl">Towers and quantities</span><div class="qty" id="qty"></div></div>
+        <div><span class="lbl">Towers and quantities</span><div class="qty" id="qty"><label for="qA">Tower A<input id="qA" name="qA" type="text" inputmode="numeric" value="0" autocomplete="off"></label><label for="qB">Tower B<input id="qB" name="qB" type="text" inputmode="numeric" value="0" autocomplete="off"></label><label for="qC">Tower C<input id="qC" name="qC" type="text" inputmode="numeric" value="0" autocomplete="off"></label><label for="qD">Tower D<input id="qD" name="qD" type="text" inputmode="numeric" value="0" autocomplete="off"></label><label for="qE">Tower E<input id="qE" name="qE" type="text" inputmode="numeric" value="0" autocomplete="off"></label><label for="qF">Tower F<input id="qF" name="qF" type="text" inputmode="numeric" value="0" autocomplete="off"></label></div><p class="err" id="eQty" hidden></p></div>
         <label class="check" for="qExcl"><input type="checkbox" id="qExcl" name="exclusive">I'm interested in an exclusive tower</label>
         <div class="row2">
-          <div><label for="qWeek">Delivery week (1–30)</label><input id="qWeek" name="week" type="number" min="1" max="30" inputmode="numeric"></div>
+          <div><label for="qWeek">Delivery week (1–30)</label><input id="qWeek" name="week" type="text" inputmode="numeric" autocomplete="off"><p class="err" id="eWeek" hidden></p></div>
           <div></div>
         </div>
         <div><label for="qMsg">Message</label><textarea id="qMsg" name="message" placeholder="Anything we should know: delivery location, colours for an exclusive design, questions."></textarea></div>
-        <p class="err" id="qErr" role="alert"></p>
-        <div><button class="btn btn-gold" type="submit">Prepare email</button></div>
-        <div class="out" id="qOut" hidden>
+        <div><button class="btn btn-gold" type="submit" id="qGo">Prepare email</button></div>
+        <div class="out" id="qOut" hidden tabindex="-1">
           <pre id="qText"></pre>
-          <div class="acts"><a class="btn btn-gold sm" id="qMail" href="#">Open in email app</a><button class="btn btn-ghost sm" type="button" id="qCopy">Copy text</button><span class="status" id="qStatus"></span></div>
-          <p class="status">Nothing is sent from this page. Send it from your email app to blokkofactory14@gmail.com.</p>
+          <p class="status" style="color:#cdc9c0">Send it with:</p>
+          <div class="acts"><a class="btn btn-gold sm" id="qGmail" href="#" target="_blank" rel="noopener">Gmail</a><a class="btn btn-gold sm" id="qOutlook" href="#" target="_blank" rel="noopener">Outlook</a></div>
+          <p class="status">Nothing is sent from this page: your email opens in a new tab with the message filled in, and you press send. If neither works, send your request to blokkofactory14@gmail.com.</p>
         </div>
       </form>
     </div>
@@ -330,6 +330,59 @@ footer{border-top:1px solid #1c1c1c}
   </div>
 </footer>
 
+<script>
+/* quote form: runs on its own, before the 3D library loads */
+{
+const $=id=>document.getElementById(id);
+const IDS=['A','B','C','D','E','F'],TO='blokkofactory14@gmail.com';
+const form=$('quote'),out=$('qOut'),go=$('qGo');
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ready=false;
+const num=v=>{const m=String(v).match(/\d+/);return m?parseInt(m[0],10):0};
+const setErr=(id,msg)=>{const e=$(id);e.textContent=msg||'';e.hidden=!msg};
+function read(){
+  const wk=$('qWeek').value.trim();
+  return {company:$('qCompany').value.trim(),name:$('qName').value.trim(),wk,week:wk?num(wk):0,msg:$('qMsg').value.trim(),ex:$('qExcl').checked,
+    lines:IDS.map(i=>[i,num($('q'+i).value)]).filter(r=>r[1]>0)};
+}
+function problems(d){
+  const p=[];
+  if(!d.company)p.push(['eCompany','Please add your company name.','qCompany']);
+  if(!d.lines.length&&!d.ex)p.push(['eQty','Enter a quantity for at least one tower, or tick the exclusive tower box.','qA']);
+  if(d.wk&&(d.week<1||d.week>30))p.push(['eWeek','Choose a delivery week between 1 and 30.','qWeek']);
+  return p;
+}
+function render(d){
+  const total=d.lines.reduce((s,r)=>s+r[1],0);
+  const t=['Hello SCT,','',`We would like a quote on behalf of ${d.company}:`,''];
+  d.lines.forEach(r=>t.push(`- Tower ${r[0]}: ${r[1]}`));
+  if(d.lines.length)t.push(`Total: ${total} tower${total===1?'':'s'}`);
+  if(d.ex)t.push('- We are interested in an exclusive tower.');
+  t.push('',`Requested delivery week: ${d.week||'to be agreed'}`);
+  if(d.msg)t.push('',d.msg);
+  t.push('','Kind regards,');if(d.name)t.push(d.name);t.push(d.company);
+  const body=t.join('\n'),su=encodeURIComponent(`Quote request – ${d.company}`),bd=encodeURIComponent(body.replace(/\n/g,'\r\n'));
+  $('qText').textContent=body;
+  $('qGmail').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${su}&body=${bd}`;
+  $('qOutlook').href=`https://outlook.office.com/mail/deeplink/compose?to=${TO}&subject=${su}&body=${bd}`;
+}
+function prepare(fromButton){
+  const d=read(),p=problems(d);
+  ['eCompany','eQty','eWeek'].forEach(id=>setErr(id,''));
+  if(p.length){
+    p.forEach(x=>setErr(x[0],x[1]));out.hidden=true;
+    if(fromButton){const f=$(p[0][2]);f.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});f.focus({preventScroll:true})}
+    return;
+  }
+  render(d);out.hidden=false;
+  if(fromButton){ready=true;go.textContent='Update email';out.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});setTimeout(()=>$('qGmail').focus({preventScroll:true}),RM?0:450)}
+}
+form.addEventListener('submit',e=>{e.preventDefault();prepare(true)});
+form.addEventListener('input',()=>{if(ready)prepare(false)});
+form.addEventListener('change',()=>{if(ready)prepare(false)});
+$('xBrief').addEventListener('click',()=>{$('qExcl').checked=true;if(ready)prepare(false)});
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -449,7 +502,7 @@ function drag(s,target,hold){
   c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();target().rotation.y+=e.key==='ArrowLeft'?-.25:.25;idle=0}});
   return dt=>{idle+=dt;if(!down){target().rotation.y+=vel;vel*=.92;if(Math.abs(vel)<1e-4)vel=0;if(!RM&&idle>2.5&&!(hold&&hold()))target().rotation.y+=dt*.35}};
 }
-if(T){
+if(T){try{
   STUD=new T.CylinderGeometry(.3,.3,.2,24);
   lineMats.dark=new T.LineBasicMaterial({color:0x6b6b6b,transparent:true,opacity:.5});
   lineMats.light=new T.LineBasicMaterial({color:0x000000,transparent:true,opacity:.2});
@@ -554,38 +607,11 @@ if(T){
   let last=performance.now();
   const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;for(const s of stages){if(!s.visible)continue;s.tick&&s.tick(dt);s.r.render(s.scene,s.cam)}requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
-}else{['viewScene','xScene'].forEach(id=>$(id).classList.add('nogl'))}
+}catch(e){console.error('3D view failed',e)}}else{['viewScene','xScene'].forEach(id=>$(id).classList.add('nogl'))}
 showSpec(0);
 
-/* ---------- quote form ---------- */
-const qty=$('qty');
-qty.innerHTML=TOWERS.map(t=>`<label for="q${t.id}">Tower ${t.id}<input id="q${t.id}" name="q${t.id}" type="number" min="0" max="999" value="0" inputmode="numeric"></label>`).join('');
-$('sAdd').addEventListener('click',()=>{const inp=$('q'+TOWERS[current].id);inp.value=Math.max(1,+inp.value||0);$('contact').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('qCompany').focus({preventScroll:true}),RM?0:600)});
-$('xBrief').addEventListener('click',()=>{$('qExcl').checked=true});
-let body='';
-$('quote').addEventListener('submit',e=>{
-  e.preventDefault();const err=$('qErr');err.textContent='';
-  const company=$('qCompany').value.trim(),name=$('qName').value.trim(),week=$('qWeek').value.trim(),msg=$('qMsg').value.trim(),ex=$('qExcl').checked;
-  const lines=TOWERS.map(t=>[t.id,Math.max(0,Math.floor(+$('q'+t.id).value||0))]).filter(r=>r[1]>0);
-  if(!company){err.textContent='Please add your company name.';$('qCompany').focus();return}
-  if(!lines.length&&!ex){err.textContent='Add a quantity for at least one tower, or tick the exclusive tower box.';return}
-  if(week&&(+week<1||+week>30)){err.textContent='Delivery week should be between 1 and 30.';$('qWeek').focus();return}
-  const total=lines.reduce((s,r)=>s+r[1],0);
-  const parts=['Hello SCT,','',`We would like a quote on behalf of ${company}:`,''];
-  lines.forEach(r=>parts.push(`- Tower ${r[0]}: ${r[1]}`));
-  if(lines.length)parts.push(`Total: ${total} tower${total===1?'':'s'}`);
-  if(ex)parts.push('- We are interested in an exclusive tower.');
-  parts.push('',`Requested delivery week: ${week||'to be agreed'}`);
-  if(msg)parts.push('',msg);
-  parts.push('','Kind regards,');
-  if(name)parts.push(name);
-  parts.push(company);
-  body=parts.join('\n');
-  const subj=`Quote request – ${company}`;
-  $('qText').textContent=body;$('qMail').href='mailto:blokkofactory14@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-  $('qStatus').textContent='';$('qOut').hidden=false;
-});
-$('qCopy').addEventListener('click',()=>{const st=$('qStatus');try{navigator.clipboard.writeText(body).then(()=>{st.textContent='Copied.'},()=>{st.textContent='Copy failed. Select the text above instead.'})}catch(e){st.textContent='Copy failed. Select the text above instead.'}});
+/* ---------- add a tower from the viewer to the quote form ---------- */
+$('sAdd').addEventListener('click',()=>{const inp=$('q'+TOWERS[current].id);inp.value=Math.max(1,parseInt(inp.value,10)||0);inp.dispatchEvent(new Event('input',{bubbles:true}));$('contact').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('qCompany').focus({preventScroll:true}),RM?0:600)});
 }
 </script>
 </body>
